@@ -27,4 +27,13 @@ for (const invalid of [null, {}, 'posts', [null], [{}], [{ title: 'Hi', body: 1 
 }
 assert.throws(() => renderBlog([], null), TypeError);
 
+assert.throws(() => renderBlog(new Array(1)), {
+  name: 'TypeError',
+  message: 'Post 1 needs string title and body fields'
+});
+assert.throws(() => renderBlog([posts[0], , posts[1]]), {
+  name: 'TypeError',
+  message: 'Post 2 needs string title and body fields'
+});
+
 console.log('All tests passed');

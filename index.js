@@ -9,7 +9,7 @@ function renderBlog(posts, title = 'botBlog') {
     throw new TypeError('Expected a posts array and a string title');
   }
 
-  const articles = posts.map((post, index) => {
+  const articles = Array.from(posts, (post, index) => {
     if (!post || typeof post.title !== 'string' || typeof post.body !== 'string') {
       throw new TypeError(`Post ${index + 1} needs string title and body fields`);
     }
