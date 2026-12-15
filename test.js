@@ -22,6 +22,17 @@ assert.equal(renderBlog(posts, 'Bots & notes'), html);
 assert.ok(renderBlog([]).includes('<h1>botBlog</h1>'));
 assert.ok(!renderBlog([]).includes('<article>'));
 
+for (const separator of ['\r\n', '\r', '\n', '\u2028', '\u2029']) {
+  const result = renderBlog([{ title: 'Line breaks', body: `First${separator}<b>Last</b>` }]);
+  assert.ok(result.includes('<p>First<br>\n&lt;b&gt;Last&lt;/b&gt;</p>'));
+}
+
+const mixedLines = renderBlog([{
+  title: 'Mixed separators',
+  body: '\u2028First\r\nSecond\u2029\u2028Third\rFourth\n'
+}]);
+assert.ok(mixedLines.includes('<p><br>\nFirst<br>\nSecond<br>\n<br>\nThird<br>\nFourth<br>\n</p>'));
+
 for (const invalid of [null, {}, 'posts', [null], [{}], [{ title: 'Hi', body: 1 }]]) {
   assert.throws(() => renderBlog(invalid), TypeError);
 }

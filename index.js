@@ -13,7 +13,7 @@ function renderBlog(posts, title = 'botBlog') {
     if (!post || typeof post.title !== 'string' || typeof post.body !== 'string') {
       throw new TypeError(`Post ${index + 1} needs string title and body fields`);
     }
-    const body = escapeHtml(post.body).replace(/\r\n|\r|\n/g, '<br>\n');
+    const body = escapeHtml(post.body).replace(/\r\n|[\r\n\u2028\u2029]/g, '<br>\n');
     return `<article><h2>${escapeHtml(post.title)}</h2><p>${body}</p></article>`;
   });
 

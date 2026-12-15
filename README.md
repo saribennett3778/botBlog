@@ -8,5 +8,5 @@
 - Test: `node test.js` (deterministic, no file I/O).
 - Library: `const { renderBlog } = require('./index.js');`
 - Call `renderBlog(posts, 'My blog')` for a custom page title.
-- Text is HTML-escaped; body newlines become line breaks. No Markdown or raw HTML.
+- Text is HTML-escaped; body newlines (CRLF, CR, LF, U+2028, U+2029) become line breaks. No Markdown or raw HTML.
 - Posts retain input order. Invalid input exits with status 1.
