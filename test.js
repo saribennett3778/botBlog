@@ -42,9 +42,11 @@ assert.throws(() => renderBlog(new Array(1)), {
   name: 'TypeError',
   message: 'Post 1 needs string title and body fields'
 });
-assert.throws(() => renderBlog([posts[0], , posts[1]]), {
-  name: 'TypeError',
-  message: 'Post 2 needs string title and body fields'
-});
 
-console.log('All tests passed');
+for (const invalid of [[], function post() {}]) {
+  Object.assign(invalid, { title: 'Not a record', body: 'Still invalid' });
+  assert.throws(() => renderBlog([posts[0], invalid]), {
+    name: 'TypeError',
+    message: 'Post 2 needs string title and body fields'
+  });
+}

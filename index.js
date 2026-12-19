@@ -10,7 +10,8 @@ function renderBlog(posts, title = 'botBlog') {
   }
 
   const articles = Array.from(posts, (post, index) => {
-    if (!post || typeof post.title !== 'string' || typeof post.body !== 'string') {
+    if (!post || typeof post !== 'object' || Array.isArray(post) ||
+        typeof post.title !== 'string' || typeof post.body !== 'string') {
       throw new TypeError(`Post ${index + 1} needs string title and body fields`);
     }
     const body = escapeHtml(post.body).replace(/\r\n|[\r\n\u2028\u2029]/g, '<br>\n');
